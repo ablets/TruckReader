@@ -1,3 +1,6 @@
+import java.text.SimpleDateFormat
+import java.util.Date
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -39,6 +42,16 @@ android {
 
     buildFeatures {
         viewBinding = true
+    }
+
+    applicationVariants.all {
+        val variant = this
+        val timestamp = SimpleDateFormat("yyyyMMddHHmm").format(Date())
+        val ver = variant.versionName.replace(".", "")
+        outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            output.outputFileName = "TruckReader_${timestamp}v${ver}.apk"
+        }
     }
 }
 
