@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">UAE Plate Reader</string>
+    <string name="app_name">Truck Reader</string>
     <string name="tab_camera">Live Camera</string>
     <string name="tab_photo">Select Photo</string>
     <string name="btn_pick_photo">Choose Photo</string>

@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "UAEPlateReader"
+rootProject.name = "TruckReader"
 include(":app")
