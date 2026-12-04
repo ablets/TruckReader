@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">UAE Plate Reader</string>
+    <string name="tab_camera">Live Camera</string>
+    <string name="tab_photo">Select Photo</string>
+    <string name="btn_pick_photo">Choose Photo</string>
+    <string name="btn_copy">Copy Plate</string>
+    <string name="btn_rescan">Resume Scan</string>
+    <string name="btn_torch">Flash</string>
+    <string name="camera_permission_rationale">Camera permission is required to scan UAE number plates.</string>
+    <string name="scanning_hint">Align UAE number plate inside the frame</string>
+    <string name="no_plate_found">No valid UAE plate detected yet</string>
+    <string name="copied_toast">Plate copied to clipboard</string>
+</resources>
