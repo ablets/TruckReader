@@ -97,12 +97,17 @@ object UaePlateParser {
         standaloneNumberRegex.find(joined)?.let { match ->
             val number = fixDigits(match.groupValues[1])
             if (number.all { it.isDigit() } && emirate != "UAE") {
+                // Check if there is a separate 1-2 letter code token elsewhere in the plate text
+                val separateCode = tokens.firstOrNull { token ->
+                    token.length in 1..2 && token.all { it in 'A'..'Z' }
+                } ?: ""
+                val conf = if (separateCode.isNotEmpty()) 0.88f else 0.65f
                 return UaePlateResult(
                     emirate = emirate,
-                    code = "",
+                    code = separateCode,
                     number = number,
-                    formatted = formatPlate(emirate, "", number),
-                    confidence = 0.65f,
+                    formatted = formatPlate(emirate, separateCode, number),
+                    confidence = conf,
                     rawText = rawText
                 )
             }

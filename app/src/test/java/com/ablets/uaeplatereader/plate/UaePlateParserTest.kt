@@ -45,6 +45,16 @@ class UaePlateParserTest {
     }
 
     @Test
+    fun parsesReorderedDubaiCodeAndNumber() {
+        val result = UaePlateParser.parse("DUBAI\n123\nA")
+        assertNotNull(result)
+        assertEquals("Dubai", result!!.emirate)
+        assertEquals("A", result.code)
+        assertEquals("123", result.number)
+        assertEquals("Dubai A 123", result.formatted)
+    }
+
+    @Test
     fun ignoresNonPlateNoise() {
         val result = UaePlateParser.parse("HELLO WORLD")
         assertNull(result)
